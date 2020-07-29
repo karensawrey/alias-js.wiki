@@ -152,5 +152,18 @@ proc.path("my_activity.assistant")
     })
 ```
 
+
+<!--- 
+stray data
+
+Alias is agnostic of the resource models. An "Alias processor" is a software
+aware of the model of a set of resources and when run, generates a mapping from
+each resource to its scope. This mapping is stored in an index and is read by
+the resource server when handling a resource access request.
+
+A Alias processor is packaged in a (Docker) container, spawned on demand when a
+new set of resources is created/modified.
+--->
+
 [repo]: https://github.com/progressive-identity/proposal-2
 [swagger]: https://swagger.io/
