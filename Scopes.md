@@ -1,35 +1,41 @@
-A scope is a string representing the scope of resources a client can access to.
-They are given when a client asks for authorization to access certain resources.
-It has the following form:
+In the **alias** protocol, a scope is a string representing the scope of resources a Client has an access to.  
+Scopes are presented when a Client asks for authorization to access certain resources.
+
+## Scope structure
+
+A typical scope structure looks like this:
 
     provider.path.to.resource[filter_1,filter_2,...].{field_a,field_b,...}
 
-which points to:
+A scope points to:
 
-- resources provided by the provider `provider`,
-- whose parent path is `path.to.resource`,
-- filtered by all conditions `filter_1`, `filter_2`, ... which have to be true (else filtered out),
-- and whose fields `field_a`, `field_b`, ... may be read and/or written.
+- `provider` — resources provided by the provider
+- `path.to.resource` — parent path for the resources
+- `filter_1`, `filter_2`, etc. — filter conditions (need to be `true` or will be filtered out)
+- `field_a`, `field_b` — fields of the scope that may be read and/or written to
 
-Here are some special scope construction:
+For instance, let's take a scope `google.photos.*` that points to all Google Photos with all of its
+fields. 
+In this case, `google.photos[date>2018,date<2019].{long,lat}` points to the
+geo-location data (fields `long` and `lat` that correspond to longtitude and latitude respectively)  
+of all Google Photos taken in 2018.
 
+### Special use cases   
+Here are some special scope constructions to meet specific requirements.
+
+#### Scope without filers
+```
     // special case: no filters
     provider.path.to.resource.{field_a,field_b,...}
-
+```
+#### All fields are required in a scope  
+```
     // special case: all fields required
     provider.path.to.resource[filter_1,filter_2,...].*
+```
 
+#### Scope with no filters + all fields are required  
+```
     // special case: no filters and all fields required
     provider.path.to.resource.*
-
-For example, the scope `google.photos.*` points to all Google Photos and all its
-fields. `google.photos[date>2018,date<2019].{long,lat}` points to the
-geolocalization data (fields long and lat) of all Google Photos taken in 2018.
-
-Alias is agnostic of the resource models. An "Alias processor" is a software
-aware of the model of a set of resources and when run, generates a mapping from
-each resource to its scope. This mapping is stored in an index and is read by
-the resource server when handling a resource access request.
-
-A Alias processor is packaged in a (Docker) container, spawned on demand when a
-new set of resources is created/modified.
+```
