@@ -82,22 +82,24 @@ access to the data described in the token by the **User**.
 Now that the **Client** has a grant token, it can request data from the **Authorization
 Server**.
 
-<!--- continue --->
 To request data from the **Authorization
 Server**, the **Client** performs a HTTP `POST` request to the **Authorization server**'s
 endpoint `/alias/process` with parameter `code` for the grant token. The
 authorization server will respond to this request when the transfer has
-finished, or an error occured.
+finished, or an error occurred.
 
-In the Alias protocol, the authorization server performs HTTP requests to the
-client to send the requested data. The data is **pushed** by the authorization
-server to the client.
+In the **alias** protocol, the **Authorization server** performs HTTP requests to the
+**Client** to send the requested data. The data is **pushed** by the **Authorization
+server** to the **Client**.
 
-The authorization will first calculate `grant_hash`, the root hash of the grant
-token with [anychain][anychain]. From this hash, the base endpoint where to push data
-for this grant can be generated as follow: `/alias/push/%grant_hash%/`. It
-performs a HTTP request `PUT` on this endpoint to notify the client a new
-transfer will happen and it must delete previous data received on this grant.
+* The **Authorization server** calculates `grant_hash` — the root hash of the grant
+token with [anychain][anychain]. 
+
+* From this hash, the base endpoint for pushing the data
+for this grant can be generated as follows: `/alias/push/%grant_hash%/`.
+* This command performs a HTTP request `PUT` on the endpoint
+* The HTTP request `PUT` notifies the client that a new transfer will happen
+ and it must delete the previous data received on this grant.
 
 ```
 # Request
@@ -107,10 +109,11 @@ PUT /alias/push/%grant_hash%/
 200 OK
 ```
 
-Then, the authorization server will spawn the necessary processors to process
-the user's data. Multiple data archives might be generated, each of them
-uploaded separately to the client. To do so, it will perform multiple partial
-range `PUT` requests to the client to stream the file's data to the client.
+Next, the **Authorization server** spawns the necessary processors to process
+the **User**'s data. Multiple data archives might be generated, each of them
+uploaded separately to the **Client**. To do it, the **Authorization server**  
+performs multiple Partial Range `PUT` requests to the **Client** to stream  
+the file's data to the **Client**.
 
 ```
 # Request
@@ -124,7 +127,7 @@ Content-Length: %length%
 206 Partial Range
 ```
 
-A `POST` on the same endpoint will notify the client the file is finished and now
+A `POST` on the same endpoint will notify the **Client** that the file is finished and now
 immutable.
 
 ```
