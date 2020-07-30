@@ -10,7 +10,6 @@ the project to your host system:
 git clone --recursive https://github.com/progressive-identity/alias-js
 cd alias-js
 ```
-Done!  
 
 ## Build using Docker
 
@@ -26,7 +25,6 @@ make build-docker-builder
 ```bash
 make build-inside-docker
 ```    
-Done!
 
 ## Next step
 After building the the **Alias-js** project, you can:  
