@@ -1,21 +1,20 @@
 # Processor
 
-In Alias, a processor is a Javascript module which describes the model of the
-data of a given provider. There is one per provider, and is hot loaded by an
-authorization server when transferring data to a client.
+In **alias** protocol (and **ALIAS-js** application), a **Processor** is a JavaScript module which describes the model of the
+data of a given data provider. There is one **Processor** per each data provider. A **Processor** is hot-loaded by an
+**Authorization server** when the data is transferred to a client.
 
-This page describes how to build a processor.
+This page describes how you to create and use a **Processor**.
 
-## Create a new processor
+## How to create a new Processor
 
-Let's say we want to create the processor for data coming from Google. The first
-thing you want to do is to get a data dump from this service to test your model.
-
-Then, if not already done, [clone the Alias's repository][repo] and go to the
-`processor/providers/` folder. The provider being Google, we naturally set the
-scope's provider to `google`. Therefore create a file named `google.js`.
-
-Edit the file and adds the following lines:
+Let's say, we want to create a *Processor* for the data coming from a certain service by Google.  
+**Step 0**: Clone the **ALIAS-js** repository.  
+**Step 1**: Get a data dump from this Google service to test your model.  
+**Step 2**: Go to the `processor/providers/` folder on your **ALIAS-js** repository.  
+**Step 3**: Set the scope's provider to `google`.  
+**Step 4**: In the `processor/providers/` folder, create a file named `google.js`.  
+**Step 5**: Edit the `google.js` file and add the following lines:  
 
 ```javascript
 // Instantiate a new processor
@@ -29,16 +28,17 @@ const proc = new Processor({
 
 module.exports = proc;
 ```
+You now have created a **Processor** for the data coming from the Google service.  
 
-## Register a new resource path
+## How to register a new resource path
 
-Now we have instantiated a new processor, we are able to register new resources
-path. A resource path is the second part of the scope, specifying a subset of
-the data given by a provider.
+The next step after creating a new **Processor** is to register a new resource
+path. A resource path is the second part of a [scope](https://github.com/karensawrey/alias-js/wiki/Scopes), which specifies a subset of
+the data supplied by a provider.
 
-For this example, we will start with the Google Search data. There are
-stored in the file `Takeout/My Activity/Search/MyActivity.json`, whose content
-looks like the following:
+Let's use the Google Search data as an example.
+This data is stored in the file `Takeout/My Activity/Search/MyActivity.json` as an array of JSON objects that describe searches performed by the user.   
+The contents of the file look like this:
 
 ```json
 [
@@ -52,15 +52,16 @@ looks like the following:
 ]
 ```
 
-It is an array of JSON objects, describing searches performed by the user. To
-manage this kind of data, we first need to set a resource path for Google
-Search. Let's take `my_activity.search`.
+To manage this array of JSON objects, we first need to set a resource path for Google
+Search. Let's set `my_activity.search` as a resource path.
 
-Now we need to create a new handler which will be called when a client is
-requesting to access Google Search data. This handler is responsible to fetch
-the data from the given original files, filter them given the client's
-predicates and fields, and return the filtered values. The following code do
-that for Google Search:
+Next, we need to create a new handler which will be called when a Client is
+requesting the access to Google Search data. This handler:
+- fetched the data from the original files (provided by Google)  
+- filters the data according to the client's predicates and fields  
+- returns the filtered values.
+
+The following code is an example of how the handler works on Google Search data:
 
 ```javascript
 proc.path("my_activity.search")
@@ -98,10 +99,10 @@ proc.path("my_activity.search")
     })
 ```
 
-### Data model
+### Data model description
 
-The data model of a given resource path can be described with the method
-`.model()`. The description follows the [Swagger API specification][swagger].
+The data model of a given resource path can be described with the help of `.model()` method.
+The description follows the [Swagger API specification][swagger].
 
 ```javascript
 proc.path("my_activity.search")
@@ -118,15 +119,13 @@ proc.path("my_activity.search")
 
 ```
 
-### Writing additional files
+### How to write additional files
 
-It is possible a index of data references additional files present in the
-archive. For example, the Google Assistant data stores every interactions of the
-user with their Google Assistant, and the audio recordings of the user's voice
-in a .MP3 file.
+It is possible to create an index of data references for additional files present in the
+archive. For example, Google Assistant stores every interaction with the user and the audio recordings of the user's voice
+in .MP3 files.
 
-For the Google Assistant data, whose resource path would be
-`my_activity.assistant`, the handler would look like this:
+So a handler for the Google Assistant's data (with resource path `my_activity.assistant`) would look like this:  
 
 ```javascript
 proc.path("my_activity.assistant")
