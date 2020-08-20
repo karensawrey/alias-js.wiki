@@ -1,7 +1,7 @@
 # How to build Alias-js
 The two main ways to build **Alias-js** implementation project are outlined below.
 
-## Clone and build
+## 1. Clone and build
 
 To install the **Alias-js** project with all the dependencies to your host system, clone  
 the project to your host system: 
@@ -11,7 +11,7 @@ git clone --recursive https://github.com/progressive-identity/alias-js
 cd alias-js
 ```
 
-## Build using Docker
+## 2. Build using Docker
 
 If you do not want to install any dependencies to your host system  
 together with **Alias-js**, you can use the Docker image  
