@@ -1,18 +1,19 @@
-# Run a authorization server
+# How to run an authorization server
 
-This guide explains how to install your own authorization server with Docker. It
-is a very basic implementation, whose purpose is to be the reference design for
+This guide explains how to install and launch your own authorization server for **Alias-js** using Docker.
+This example is a very basic implementation. Its only purpose is to serve as a reference design for
 others.
 
-First, [get the project and build it](building).
+## Building and launching
+Step 1: [Clone and build the Alias-js project](https://github.com/karensawrey/alias-js/wiki/Building).  
 
-Then, build the necessary Docker images.
+Step 2: Build the necessary Docker images.
 
 ```bash
 make build-docker
 ```
 
-Create the file `docker-compose.yml` with the following content, or download it from [here][docker-compose].
+Step 3: Create a file `docker-compose.yml` with the following content (or download it [here][docker-compose]).
 
 ```yaml
 version: "2"
@@ -46,12 +47,12 @@ volumes:
     redis:
 ```
 
-Then start the server with Docker Compose.
+Step 4: Start the server with Docker Compose.
 
 ```bash
 docker-compose up
 ```
 
-Your authorization server will listen on port 8080.
+> Note: Your authorization server will listen on port 8080.  
 
 [docker-compose]: https://github.com/progressive-identity/proposal-2/blob/master/provider/docker-compose.yml
