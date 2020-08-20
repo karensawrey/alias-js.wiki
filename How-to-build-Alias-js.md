@@ -1,4 +1,3 @@
-# How to build Alias-js
 The two main ways to build **Alias-js** implementation project are outlined below.
 
 ## 1. Clone and build
