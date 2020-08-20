@@ -5,7 +5,7 @@ This example is a very basic implementation. Its only purpose is to serve as a r
 others.
 
 ## Building and launching
-Step 1: [Clone and build the Alias-js project](https://github.com/karensawrey/alias-js/wiki/Building).  
+Step 1: [Clone and build the Alias-js project](https://github.com/karensawrey/alias-js/wiki/How-to-build-Alias-js).  
 
 Step 2: Build the necessary Docker images.
 
